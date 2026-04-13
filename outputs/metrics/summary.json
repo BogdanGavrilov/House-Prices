@@ -1,0 +1,24 @@
+{
+    "best_cv_model": "stacking",
+    "best_cv_rmse": 0.1111377725204626,
+    "selected_final_model": "lightgbm_tuned",
+    "use_best_cv_model_for_final_fit": false,
+    "use_log_target": true,
+    "remove_outliers_flag": true,
+    "n_folds": 5,
+    "random_state": 42,
+    "enable_tuning": true,
+    "tuning_model_name": "lightgbm",
+    "tuning_n_iter": 20,
+    "best_tuned_params": {
+        "subsample": 0.8,
+        "reg_lambda": 0.5,
+        "reg_alpha": 0.01,
+        "num_leaves": 31,
+        "n_estimators": 1000,
+        "min_child_samples": 10,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.6
+    }
+}

@@ -1,0 +1,45 @@
+import json
+from pathlib import Path
+
+import pandas as pd
+
+
+def ensure_dir(path: Path) -> None:
+    """
+    Create directory if it does not exist.
+
+    Parameters
+    ----------
+    path : Path
+        Directory path.
+    """
+    path.mkdir(parents=True, exist_ok=True)
+
+
+def save_dataframe(df: pd.DataFrame, path: Path) -> None:
+    """
+    Save dataframe to CSV.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Dataframe to save.
+    path : Path
+        Output file path.
+    """
+    df.to_csv(path, index=False)
+
+
+def save_json(data: dict, path: Path) -> None:
+    """
+    Save dictionary to JSON.
+
+    Parameters
+    ----------
+    data : dict
+        Data to save.
+    path : Path
+        Output file path.
+    """
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4, ensure_ascii=False)
